@@ -16,18 +16,26 @@
     "20x25": 2200
   },
   "envio": {
-    "belgrano": 2500,
-    "coghlan": 2500,
+    "belgrano": 3500,
+    "coghlan": 3500,
+    "nunez": 3500,
     "saavedra": 3500,
-    "villa_urquiza": 3000,
-    "nunez": 2500,
-    "palermo": 5000,
-    "recoleta": 7000,
-    "balvanera": 7000, 
-    "almagro": 8000,
-    "villa_crespo": 6000,
-    "colegiales": 3500,
+    "villa_urquiza": 3500,
     "parque_chas": 3500,
-    "chacarita": 5000
+    "colegiales": 5000,
+    "chacarita": 5000,
+    "villa_ortuzar": 5000,
+    "palermo": 7000,
+    "recoleta": 7000,
+    "retiro": 7000,
+    "balvanera": 7000,
+    "almagro": 7000,
+    "villa_crespo": 7000,
+    "caballito": 7000,
+    "monserrat": 7000,
+    "san_nicolas": 7000,
+    "san_cristobal": 7000,
+    "boedo": 7000,
+    "parque_chacabuco": 7000
   }
 }
