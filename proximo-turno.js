@@ -37,9 +37,10 @@
     return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
-  // Sin precio conocido (retiro o barrio que no está en precios.json) → no se muestra nada, nunca un valor inventado.
+  // Retiro: sin costo. Barrio que no está en precios.json → no se muestra nada, nunca un valor inventado.
   function textoEnvio(z) {
-    if (!z || z.es_retiro) return '';
+    if (!z) return '';
+    if (z.es_retiro) return 'Retiro sin costo';
     var tabla = (PRECIOS && PRECIOS.envio) || {};
     var v = tabla[clavePrecio(z.nombre)];
     return typeof v === 'number' ? 'Costo de envío: $' + miles(v) : '';
