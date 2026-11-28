@@ -18,6 +18,7 @@
 
   var API = 'https://app.99copias.com.ar';
   var APP = 'https://app.99copias.com.ar/';
+  var WA = 'https://wa.me/5491132273738?text=' + encodeURIComponent('Hola 99copias, no veo mi zona en la web. Mi barrio es: ');
   var TZ = 'America/Argentina/Buenos_Aires';
   var REFRESCO_MS = 3 * 60 * 1000; // actualización en segundo plano
   var DIAS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -149,6 +150,15 @@
     }
     retiro.forEach(function (z) { chip(z, true); });
 
+    // --- 2b) ¿no ves tu zona? → WhatsApp ---
+    var noZona = el('p', 'pt-nozona', '¿No ves tu zona? ');
+    var waLink = el('a', null, 'Escribinos por WhatsApp');
+    waLink.href = WA;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener';
+    noZona.appendChild(waLink);
+    noZona.appendChild(document.createTextNode(' y vemos cómo coordinar.'));
+
     // --- 3) turno que devuelve la API + botón ---
     var result = el('div', 'pt-result');
     var info = el('div', 'pt-info');
@@ -168,6 +178,7 @@
     host.textContent = '';
     host.appendChild(eyebrow);
     host.appendChild(chips);
+    host.appendChild(noZona);
     host.appendChild(result);
 
     // --- indicador de scroll horizontal ---

@@ -545,6 +545,10 @@ main:focus { outline: none }
 .pt-eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px }
 .pt-result { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 18px; padding-top: 18px; border-top: 1.5px solid rgba(255, 253, 248, .45) }
 .pt-when { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.15; display: flex; flex-wrap: wrap; column-gap: .35em; align-items: center }
+.pt-nozona { font-size: .92rem; line-height: 1.4; margin-top: 4px }
+.pt-nozona a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+.pt-nozona a:hover { text-decoration-thickness: 2px }
+.pt-nozona a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; border-radius: 2px }
 .pt-card[aria-busy="true"] .pt-spin { display: inline-block }
 @keyframes ptSpin { to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) { .pt-spin { animation: none } }
