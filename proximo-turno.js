@@ -23,6 +23,28 @@
   var REFRESCO_MS = 3 * 60 * 1000; // actualización en segundo plano
   var DIAS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
+  // ---------- costo de envío (precios.json, inyectado por build.mjs) ----------
+
+  var PRECIOS = /*@PRECIOS*/null;
+
+  // "Villa Ortúzar" → "villa_ortuzar" (misma clave que en precios.json → envio)
+  function clavePrecio(nombre) {
+    return String(nombre || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+
+  function miles(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  // Sin precio conocido (retiro o barrio que no está en precios.json) → no se muestra nada, nunca un valor inventado.
+  function textoEnvio(z) {
+    if (!z || z.es_retiro) return '';
+    var tabla = (PRECIOS && PRECIOS.envio) || {};
+    var v = tabla[clavePrecio(z.nombre)];
+    return typeof v === 'number' ? 'Costo de envío: $' + miles(v) : '';
+  }
+
   // ---------- fechas (siempre en hora de Buenos Aires, no la del dispositivo) ----------
 
   function ahoraAR(fecha) {
@@ -170,7 +192,8 @@
     spin.setAttribute('aria-hidden', 'true');
     when.appendChild(dia); when.appendChild(horas); when.appendChild(spin);
     var tags = el('div', 'pt-tags');
-    info.appendChild(when); info.appendChild(tags);
+    var envioP = el('p', 'pt-envio');
+    info.appendChild(when); info.appendChild(tags); info.appendChild(envioP);
     var cta = el('a', 'btn btn-mustard pt-cta', 'Hacer mi pedido');
     cta.href = APP;
     result.appendChild(info); result.appendChild(cta);
@@ -195,6 +218,7 @@
     var datos = {};        // id -> { fecha, turno } | null (sin turnos)
     zonas.forEach(function (z) { datos[String(z.zona_id)] = z.proximo; });
     var actual = null;
+    var zonaActual = null;
     var vistaPrev = null;  // lo último que se dibujó; si no cambia, no se toca el DOM
     var refrescando = false;
 
@@ -219,12 +243,15 @@
         if (p.hoy && aMinutos(res.turno.hora_inicio) <= ahora.minutos && Date.now() - ultima > 15000) refrescar();
       }
 
+      v.e = textoEnvio(zonaActual);
+
       var firma = JSON.stringify(v);
       if (firma === vistaPrev) return;
       vistaPrev = firma;
 
       dia.textContent = v.d;
       horas.textContent = v.h;
+      envioP.textContent = v.e;
       tags.textContent = '';
       v.t.forEach(function (x) { tags.appendChild(el('span', 'tag ' + x[0], x[1])); });
       if (v.busy) host.setAttribute('aria-busy', 'true'); else host.removeAttribute('aria-busy');
@@ -249,6 +276,7 @@
       actual = id;
       try { localStorage.setItem('99c.zona', id); } catch (e) { /* ok */ }
       var zona = zonas.filter(function (z) { return String(z.zona_id) === id; })[0];
+      zonaActual = zona || null;
       botones.forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-id') === id ? 'true' : 'false');
       });
@@ -295,6 +323,6 @@
 
   // Para pruebas en Node
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { ahoraAR: ahoraAR, textoCuando: textoCuando, partesCuando: partesCuando };
+    module.exports = { clavePrecio: clavePrecio, textoEnvio: textoEnvio, ahoraAR: ahoraAR, textoCuando: textoCuando, partesCuando: partesCuando };
   }
 })(typeof window !== 'undefined' ? window : this);

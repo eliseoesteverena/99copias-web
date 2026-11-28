@@ -127,6 +127,7 @@ header.nav { position: sticky; top: 0; z-index: 50; background: var(--paper); bo
   .quote-mode-name-short { display: inline; }
 }
 .quote-mode-label small { font-weight: 500; color: var(--ink-soft); font-size: .78rem; margin-top: 1px; }
+.quote-note { margin-top: 8px; font-size: .82rem; line-height: 1.4; color: var(--ink-soft); text-align: left }
 .quote-mode-price { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; min-width: 118px; flex: 0 0 auto; text-align: right; }
 /* doodles */
 .doodle { position: absolute; opacity: .9; pointer-events: none }
@@ -545,6 +546,8 @@ main:focus { outline: none }
 .pt-eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px }
 .pt-result { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 18px; padding-top: 18px; border-top: 1.5px solid rgba(255, 253, 248, .45) }
 .pt-when { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.15; display: flex; flex-wrap: wrap; column-gap: .35em; align-items: center }
+.pt-envio { margin-top: 10px; font-size: .95rem; font-weight: 600 }
+.pt-envio:empty { display: none }
 .pt-nozona { font-size: .92rem; line-height: 1.4; margin-top: 4px }
 .pt-nozona a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
 .pt-nozona a:hover { text-decoration-thickness: 2px }
