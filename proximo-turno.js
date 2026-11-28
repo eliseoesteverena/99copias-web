@@ -18,7 +18,7 @@
 
   var API = 'https://app.99copias.com.ar';
   var APP = 'https://app.99copias.com.ar/';
-  var WA = 'https://wa.me/5491132273738?text=' + encodeURIComponent('Hola 99copias, no veo mi zona en la web. Mi barrio es: ');
+  var WA = 'https://wa.me/5491132273738?text=' + encodeURIComponent('Hola 99copias, no veo mi zona en la web. Estoy en: ');
   var TZ = 'America/Argentina/Buenos_Aires';
   var REFRESCO_MS = 3 * 60 * 1000; // actualización en segundo plano
   var DIAS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
