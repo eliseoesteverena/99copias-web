@@ -13,6 +13,12 @@
 //       {{num:fotos.10x15}}               →  800         (número crudo: JSON-LD, atributos)
 //       {{precio:impresion.byn*50+acabado.anillado}}  →  cuentas permitidas (+ - * / paréntesis)
 //       {{precio:envio.min}} / .max       →  mínimo / máximo de cada grupo (automático)
+//       {{barrios:cantidad}}              →  cuántos barrios hay (21)
+//       {{barrios:todos}} / {{barrios:items}}  →  los barrios de precios.json ("A, B y C" / <li>…</li>)
+//       {{barrios:envio.belgrano}}        →  barrios con el mismo precio que esa clave ("A · B · C")
+//       {{barrios:y:envio.belgrano}}      →  igual, como "A, B y C" (para textos que lee un lector de pantalla)
+//       {{envio:grupos}} / {{envio:precios}} →  filas <li> por escalón de envío / "$3.500, $5.000 o $7.000"
+//       {{dato:actualizado}}              →  texto de "_actualizado" en precios.json (fecha visible de los precios)
 //       const PRECIOS = /*@PRECIOS*/null; →  el objeto completo, para los cotizadores JS
 //     Falla el build si una clave no existe, y avisa de claves sin uso y de "$123" escritos a mano.
 //  7. SEO: genera dist/sitemap.xml (NO hay sitemap.xml a mano en el repo) y valida cada página generada:
@@ -48,6 +54,10 @@ async function walk(dir) {
 const warnings = [];
 
 // ---------- precios (precios.json → tokens en HTML/JS)
+const preciosJson = JSON.parse(await readFile(join(ROOT, 'precios.json'), 'utf8'));
+// datos de texto: "_actualizado" → {{dato:actualizado}}  (el resto de los "_..." son notas y se ignoran)
+const nombresBarrio = (preciosJson._nombres && typeof preciosJson._nombres === 'object') ? preciosJson._nombres : {};
+const datos = Object.fromEntries(Object.entries(preciosJson).filter(([k, v]) => k.startsWith('_') && k !== '_leeme' && typeof v === 'string').map(([k, v]) => [k.slice(1), v]));
 const precios = (function limpiar(o, ruta = '') {
   const out = {};
   for (const [k, v] of Object.entries(o)) {
@@ -57,7 +67,7 @@ const precios = (function limpiar(o, ruta = '') {
     else throw new Error(`precios.json: "${ruta + k}" debe ser un número`);
   }
   return out;
-})(JSON.parse(await readFile(join(ROOT, 'precios.json'), 'utf8')));
+})(preciosJson);
 const flat = {};
 (function aplanar(o, p = '') {
   const nums = [];
@@ -67,6 +77,28 @@ const flat = {};
   if (p && nums.length) { flat[p + 'min'] ??= Math.min(...nums); flat[p + 'max'] ??= Math.max(...nums); }
 })(precios);
 const usados = new Set();
+// barrios: cada clave de "envio" es un barrio. Nombre = _nombres[clave] o la clave en Título ("villa_crespo" → "Villa Crespo")
+const barriosEnvio = Object.entries(precios.envio || {})
+  .map(([k, v]) => ({ k, precio: v, nombre: nombresBarrio[k] || k.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') }))
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const listaY = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+function tokenBarrios(arg, donde) {
+  usados.add('envio');
+  if (arg === 'cantidad') return String(barriosEnvio.length);
+  if (arg === 'todos') return listaY(barriosEnvio.map(x => x.nombre));
+  if (arg === 'items') return barriosEnvio.map(x => `<li>${x.nombre}</li>`).join('\n');
+  const conY = arg.startsWith('y:'); if (conY) arg = arg.slice(2);
+  if (!(arg in flat)) throw new Error(`${donde}: {{barrios:${arg}}} → no existe la clave "${arg}" en precios.json`);
+  const nombres = barriosEnvio.filter(x => x.precio === flat[arg]).map(x => x.nombre);
+  return conY ? listaY(nombres) : nombres.join(' · ');
+}
+function tokenEnvio(arg, donde) {
+  usados.add('envio');
+  const grupos = [...new Set(barriosEnvio.map(x => x.precio))].sort((a, b) => a - b);
+  if (arg === 'precios') return listaY(grupos.map(p => '$' + miles(p))).replace(/ y (\$[\d.]+)$/, ' o $1');
+  if (arg === 'grupos') return grupos.map(p => `<li><span>${barriosEnvio.filter(x => x.precio === p).map(x => x.nombre).join(' · ')}</span><b>$${miles(p)}</b></li>`).join('\n');
+  throw new Error(`${donde}: {{envio:${arg}}} no existe (usá "precios" o "grupos")`);
+}
 const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 function calcular(expr, donde) {
   const e = expr.replace(/[A-Za-z_][\w.]*/g, k => {
@@ -85,6 +117,12 @@ const inyectarPrecios = (text, donde) => text
   .replace(/\{\{(precio|num):([^{}]+?)\}\}/g, (_, tipo, expr) => {
     const v = calcular(expr.trim(), donde);
     return tipo === 'num' ? String(v) : '$' + miles(v);
+  })
+  .replace(/\{\{barrios:([^{}]+?)\}\}/g, (_, arg) => tokenBarrios(arg.trim(), donde))
+  .replace(/\{\{envio:([^{}]+?)\}\}/g, (_, arg) => tokenEnvio(arg.trim(), donde))
+  .replace(/\{\{dato:([^{}]+?)\}\}/g, (_, k) => {
+    if (!(k.trim() in datos)) throw new Error(`no existe el dato "${k.trim()}" en precios.json (clave "_${k.trim()}")`);
+    return datos[k.trim()];
   });
 
 // ---------- parciales

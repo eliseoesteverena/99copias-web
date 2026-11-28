@@ -1,5 +1,12 @@
 {
-  "_leeme": "FUENTE ÚNICA DE PRECIOS. Editá solo los números y corré 'npm run build'. En los HTML usá {{precio:clave}} (sale como $1.500) o {{num:clave}} (número crudo, p. ej. para JSON-LD). Se admiten cuentas: {{precio:impresion.byn*50+acabado.anillado}}. Cada grupo tiene automáticamente .min y .max (ej: {{precio:fotos.min}}). En los JS: const PRECIOS = /*@PRECIOS*/null;",
+  "_leeme": "FUENTE ÚNICA DE PRECIOS. Editá solo los números y corré 'npm run build'. En los HTML usá {{precio:clave}} (sale como $1.500) o {{num:clave}} (número crudo, p. ej. para JSON-LD). Se admiten cuentas: {{precio:impresion.byn*50+acabado.anillado}}. Cada grupo tiene automáticamente .min y .max (ej: {{precio:fotos.min}}). En los JS: const PRECIOS = /*@PRECIOS*/null; Barrios: cada clave de \"envio\" es un barrio; \"_nombres\" solo lleva los que necesitan tilde. Se usan con {{barrios:todos}}, {{barrios:items}}, {{barrios:envio.belgrano}} (barrios con el mismo precio que esa clave), {{envio:grupos}} y {{envio:precios}}. Datos de texto: \"_actualizado\" se usa con {{dato:actualizado}} (fecha visible de 'Precios actualizados').",
+  "_actualizado": "octubre de 2026",
+  "_nombres": {
+    "nunez": "Núñez",
+    "villa_ortuzar": "Villa Ortúzar",
+    "san_cristobal": "San Cristóbal",
+    "san_nicolas": "San Nicolás"
+  },
   "impresion": {
     "byn": 50,
     "color": 300
