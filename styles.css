@@ -546,6 +546,16 @@ main:focus { outline: none }
 .pt-eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px }
 .pt-result { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 18px; padding-top: 18px; border-top: 1.5px solid rgba(255, 253, 248, .45) }
 .pt-when { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.15; display: flex; flex-wrap: wrap; column-gap: .35em; align-items: center }
+.barrio-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.barrio-chips a { text-decoration: none }
+.barrio-card { scroll-margin-top: 90px }
+.barrio-card p { margin-top: 8px; color: var(--ink-soft) }
+.barrio-card p a { font-weight: 700 }
+.barrio-card .barrio-turno { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 12px; padding: 8px 12px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 10px; font-size: .95rem; color: var(--ink) }
+.barrio-card .barrio-turno[hidden] { display: none }
+.barrio-turno .bt-label { color: var(--ink-soft) }
+.barrio-turno .bt-day { font-weight: 800 }
+.barrio-turno a { font-weight: 700 }
 .pt-envio { margin-top: 10px; font-size: .95rem; font-weight: 600 }
 .pt-envio:empty { display: none }
 .pt-nozona { font-size: .92rem; line-height: 1.4; margin-top: 4px }

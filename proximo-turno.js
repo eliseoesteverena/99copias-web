@@ -11,6 +11,12 @@
  * Atributos opcionales en el div: data-carillas="50", data-categoria="impresion-rapida",
  * data-refresco="180000" (ms entre actualizaciones).
  *
+ * También rellena líneas sueltas de "próximo turno" (p. ej. las tarjetas por barrio de /zonas-de-entrega):
+ *   <p class="barrio-turno" data-pt-zona="palermo" hidden></p>         → próxima entrega a ese barrio
+ *   <p class="barrio-turno" data-pt-retiro="villa_urquiza|miller" hidden></p> → próximo retiro (alternativas con |)
+ * La clave es la de precios.json ("villa_urquiza"). Si la API falla o no devuelve esa zona, la línea queda oculta.
+ * Comparten la misma caché y la misma llamada que el bloque principal: nunca hacen una consulta de más.
+ *
  * REQUISITO: /api/turnos/proximos debe responder CORS para el sitio (ver _middleware.js).
  */
 (function (root) {
@@ -18,7 +24,7 @@
 
   var API = 'https://app.99copias.com.ar';
   var APP = 'https://app.99copias.com.ar/';
-  var WA = 'https://wa.me/5491132273738?text=' + encodeURIComponent('Hola 99copias, no veo mi zona en la web. Estoy en: ');
+  var WA = 'https://wa.me/5491132273738?text=' + encodeURIComponent('Hola 99copias, no veo mi zona en la web. Mi barrio es: ');
   var TZ = 'America/Argentina/Buenos_Aires';
   var REFRESCO_MS = 3 * 60 * 1000; // actualización en segundo plano
   var DIAS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -104,6 +110,25 @@
     });
   }
 
+  // Una sola consulta en vuelo por clave: el bloque principal y las líneas por barrio la comparten.
+  var enVuelo = {};
+  function obtenerZonas(categoria, carillas, forzar) {
+    var clave = 'todo|' + categoria + '|' + carillas;
+    if (!forzar) {
+      var snap = cacheGet(clave); // al navegar entre páginas se reutiliza lo ya consultado
+      if (snap) return Promise.resolve({ resp: snap.v, t: snap.t });
+    }
+    if (enVuelo[clave]) return enVuelo[clave];
+    var ruta = '/api/turnos/proximos?' + new URLSearchParams({ categoria: categoria, carillas: carillas }).toString();
+    enVuelo[clave] = apiGet(ruta).then(function (resp) {
+      var t = Date.now();
+      cacheSet(clave, resp, t);
+      delete enVuelo[clave];
+      return { resp: resp, t: t };
+    }, function (e) { delete enVuelo[clave]; throw e; });
+    return enVuelo[clave];
+  }
+
   function cacheGet(k) {
     try {
       var raw = sessionStorage.getItem('pt:' + k);
@@ -130,17 +155,10 @@
     var carillas = host.getAttribute('data-carillas') || '50';
     var refresco = parseInt(host.getAttribute('data-refresco'), 10) || REFRESCO_MS;
 
-    var clave = 'todo|' + categoria + '|' + carillas;
-    var ruta = '/api/turnos/proximos?' + new URLSearchParams({ categoria: categoria, carillas: carillas }).toString();
-
     var ultima = 0;
     var resp = null;
-    var snap = cacheGet(clave); // al navegar entre páginas se reutiliza lo ya consultado
-    if (snap) { resp = snap.v; ultima = snap.t; }
-    else {
-      try { resp = await apiGet(ruta); ultima = Date.now(); cacheSet(clave, resp, ultima); }
-      catch (e) { return; } // se queda el bloque estático de respaldo
-    }
+    try { var ini = await obtenerZonas(categoria, carillas, false); resp = ini.resp; ultima = ini.t; }
+    catch (e) { return; } // se queda el bloque estático de respaldo
     var zonas = (resp && resp.zonas) || [];
     if (!zonas.length) return;
     var envio = zonas.filter(function (z) { return !z.es_retiro; });
@@ -263,9 +281,8 @@
       refrescando = true;
       ultima = Date.now();
       try {
-        var r = await apiGet(ruta);
+        var r = (await obtenerZonas(categoria, carillas, true)).resp;
         (r.zonas || []).forEach(function (z) { datos[String(z.zona_id)] = z.proximo; });
-        cacheSet(clave, r, ultima);
       } catch (e) { /* si falla, se conserva el dato anterior */ }
       refrescando = false;
       pintar();
@@ -312,9 +329,96 @@
     document.addEventListener('visibilitychange', tick);
   }
 
+  // ---------- líneas sueltas por barrio ([data-pt-zona] / [data-pt-retiro]) ----------
+
+  async function montarBarrios() {
+    var nodos = Array.prototype.slice.call(document.querySelectorAll('[data-pt-zona],[data-pt-retiro]'));
+    if (!nodos.length) return;
+    var principal = document.querySelector('[data-proximo-turno]');
+    var categoria = (principal && principal.getAttribute('data-categoria')) || 'impresion-rapida';
+    var carillas = (principal && principal.getAttribute('data-carillas')) || '50';
+
+    var zonas = [];
+    var ultima = 0;
+    var refrescando = false;
+    try { var ini = await obtenerZonas(categoria, carillas, false); zonas = (ini.resp && ini.resp.zonas) || []; ultima = ini.t; }
+    catch (e) { return; } // sin datos: las líneas siguen ocultas y la página queda igual
+
+    function zonaDe(n) {
+      var kz = n.getAttribute('data-pt-zona');
+      if (kz) return zonas.filter(function (z) { return !z.es_retiro && clavePrecio(z.nombre) === kz; })[0];
+      var claves = String(n.getAttribute('data-pt-retiro')).split('|'); // admite alternativas: "villa_urquiza|miller"
+      return zonas.filter(function (z) {
+        if (!z.es_retiro) return false;
+        var k = clavePrecio(z.nombre);
+        return claves.some(function (c) { return c && k.indexOf(c) >= 0; });
+      })[0];
+    }
+
+    function pintarNodo(n) {
+      var z = zonaDe(n);
+      if (!z) { if (!n.hidden) { n.hidden = true; n.removeAttribute('data-firma'); } return; }
+      var esRetiro = n.hasAttribute('data-pt-retiro');
+      var res = z.proximo;
+      var ahora = ahoraAR();
+      var v;
+      if (!res) {
+        v = { l: esRetiro ? 'Próximo retiro:' : 'Próxima entrega:', d: 'sin turnos por ahora', h: '', t: [], wa: true };
+      } else {
+        var p = partesCuando(res, ahora);
+        var t = [];
+        if (p.hoy) t.push(['tag-mint', esRetiro ? 'Retirás hoy' : 'Llega hoy']);
+        var c = cuposRestantes(res.turno);
+        if (c != null && c <= 3) t.push(['tag-mustard', c === 1 ? 'Queda 1 cupo' : 'Quedan ' + c + ' cupos']);
+        v = { l: esRetiro ? 'Próximo retiro:' : 'Próxima entrega:', d: p.dia, h: p.horas, t: t, wa: false };
+        // el turno de hoy que ya empezó quedó viejo: se vuelve a consultar en silencio
+        if (p.hoy && aMinutos(res.turno.hora_inicio) <= ahora.minutos && Date.now() - ultima > 15000) refrescar();
+      }
+      var firma = JSON.stringify(v);
+      if (n.getAttribute('data-firma') === firma && !n.hidden) return; // nada cambió: no se toca el DOM
+      n.setAttribute('data-firma', firma);
+      n.textContent = '';
+      n.appendChild(el('span', 'bt-label', v.l + ' '));
+      n.appendChild(el('b', 'bt-day', v.d));
+      if (v.h) n.appendChild(el('span', 'bt-hours', v.h));
+      v.t.forEach(function (x) { n.appendChild(el('span', 'tag ' + x[0], x[1])); });
+      if (v.wa) {
+        var a = el('a', null, 'Escribinos por WhatsApp');
+        a.href = WA; a.target = '_blank'; a.rel = 'noopener';
+        n.appendChild(a);
+      }
+      n.hidden = false;
+    }
+
+    function pintarTodo() { nodos.forEach(pintarNodo); }
+
+    async function refrescar() {
+      if (refrescando) return;
+      refrescando = true;
+      ultima = Date.now();
+      try {
+        var r = (await obtenerZonas(categoria, carillas, true)).resp;
+        if (r && r.zonas) zonas = r.zonas;
+      } catch (e) { /* si falla, se conserva el dato anterior */ }
+      refrescando = false;
+      pintarTodo();
+    }
+
+    pintarTodo();
+
+    function tick() {
+      if (document.hidden) return;
+      if (Date.now() - ultima >= REFRESCO_MS) refrescar();
+      else pintarTodo(); // por si cambió el día ("Mañana" pasa a "Hoy") sin nueva consulta
+    }
+    setInterval(tick, Math.min(30000, Math.ceil(REFRESCO_MS / 3)));
+    document.addEventListener('visibilitychange', tick);
+  }
+
   function init() {
     var hosts = document.querySelectorAll('[data-proximo-turno]');
     for (var i = 0; i < hosts.length; i++) montar(hosts[i]);
+    montarBarrios();
   }
 
   if (typeof document !== 'undefined') {

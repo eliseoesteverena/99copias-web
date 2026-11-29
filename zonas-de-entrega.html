@@ -3,8 +3,8 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Zonas de entrega y Valor de envíos| 99copias: envío de impresiones en CABA</title>
- <meta name="description" content="Entregamos tus impresiones en {{barrios:cantidad}} barrios de CABA: Belgrano, Palermo, Recoleta, Almagro, Villa Crespo y más. Envío desde {{precio:envio.min}}. Elegí día y horario." />
+ <title>Impresiones a domicilio en Palermo y toda CABA | 99copias</title>
+ <meta name="description" content="Impresiones a domicilio en Palermo, Belgrano, Recoleta, Caballito y {{barrios:cantidad}} barrios de CABA. Envío desde {{precio:envio.min}}. Elegí día y horario." />
  <meta name="robots" content="index,follow,max-image-preview:large" />
  <meta name="author" content="99copias" />
  <meta name="theme-color" content="#f7f5f0" />
@@ -15,15 +15,15 @@
  <meta property="og:locale" content="es_AR" />
  <meta property="og:site_name" content="99copias" />
  <meta property="og:url" content="https://99copias.com.ar/zonas-de-entrega" />
- <meta property="og:title" content="Zonas de entrega | 99copias: envío de impresiones en CABA" />
- <meta property="og:description" content="Entregamos tus impresiones en {{barrios:cantidad}} barrios de CABA: Belgrano, Palermo, Recoleta, Almagro, Villa Crespo y más. Envío desde {{precio:envio.min}}. Elegí día y horario." />
+ <meta property="og:title" content="Impresiones a domicilio en Palermo y toda CABA | 99copias" />
+ <meta property="og:description" content="Impresiones a domicilio en Palermo, Belgrano, Recoleta, Caballito y {{barrios:cantidad}} barrios de CABA. Envío desde {{precio:envio.min}}. Elegí día y horario." />
  <meta property="og:image" content="https://99copias.com.ar/og.jpg" />
  <meta property="og:image:width" content="1200" />
  <meta property="og:image:height" content="630" />
  <meta property="og:image:alt" content="99copias: «Imprimí sin moverte de casa». Impresión online con entrega a domicilio en CABA." />
  <meta name="twitter:card" content="summary_large_image" />
- <meta name="twitter:title" content="Zonas de entrega | 99copias: envío de impresiones en CABA" />
- <meta name="twitter:description" content="Entregamos tus impresiones en {{barrios:cantidad}} barrios de CABA: Belgrano, Palermo, Recoleta, Almagro, Villa Crespo y más. Envío desde {{precio:envio.min}}. Elegí día y horario." />
+ <meta name="twitter:title" content="Impresiones a domicilio en Palermo y toda CABA | 99copias" />
+ <meta name="twitter:description" content="Impresiones a domicilio en Palermo, Belgrano, Recoleta, Caballito y {{barrios:cantidad}} barrios de CABA. Envío desde {{precio:envio.min}}. Elegí día y horario." />
  <meta name="twitter:image" content="https://99copias.com.ar/og.jpg" />
  <!--@include fonts-->
  <link rel="stylesheet" href="/styles.css" />
@@ -61,22 +61,22 @@
  <div class="t-block" style="margin-top:22px">
  <div class="t-head"><span class="t-n">$</span><div><h3>Precio del envío por barrio</h3><p>Entrega a domicilio en CABA.</p></div></div>
  <ul class="t-rows">
- <li><span>Belgrano</span><b>{{precio:envio.belgrano}}</b></li>
+ <li><span><a href="#belgrano">Belgrano</a></span><b>{{precio:envio.belgrano}}</b></li>
  <li><span>Coghlan</span><b>{{precio:envio.coghlan}}</b></li>
- <li><span>Núñez</span><b>{{precio:envio.nunez}}</b></li>
+ <li><span><a href="#nunez">Núñez</a></span><b>{{precio:envio.nunez}}</b></li>
  <li><span>Saavedra</span><b>{{precio:envio.saavedra}}</b></li>
- <li><span>Villa Urquiza</span><b>{{precio:envio.villa_urquiza}}</b></li>
+ <li><span><a href="#villa-urquiza">Villa Urquiza</a></span><b>{{precio:envio.villa_urquiza}}</b></li>
  <li><span>Parque Chas</span><b>{{precio:envio.parque_chas}}</b></li>
  <li><span>Chacarita</span><b>{{precio:envio.chacarita}}</b></li>
  <li><span>Colegiales</span><b>{{precio:envio.colegiales}}</b></li>
  <li><span>Villa Ortúzar</span><b>{{precio:envio.villa_ortuzar}}</b></li>
- <li><span>Palermo</span><b>{{precio:envio.palermo}}</b></li>
- <li><span>Recoleta <small>sin zona de puertos</small></span><b>{{precio:envio.recoleta}}</b></li>
+ <li><span><a href="#palermo">Palermo</a></span><b>{{precio:envio.palermo}}</b></li>
+ <li><span><a href="#recoleta">Recoleta</a> <small>sin zona de puertos</small></span><b>{{precio:envio.recoleta}}</b></li>
  <li><span>Retiro <small>sin zona de puertos</small></span><b>{{precio:envio.retiro}}</b></li>
  <li><span>Balvanera</span><b>{{precio:envio.balvanera}}</b></li>
- <li><span>Almagro</span><b>{{precio:envio.almagro}}</b></li>
- <li><span>Villa Crespo</span><b>{{precio:envio.villa_crespo}}</b></li>
- <li><span>Caballito</span><b>{{precio:envio.caballito}}</b></li>
+ <li><span><a href="#almagro">Almagro</a></span><b>{{precio:envio.almagro}}</b></li>
+ <li><span><a href="#villa-crespo">Villa Crespo</a></span><b>{{precio:envio.villa_crespo}}</b></li>
+ <li><span><a href="#caballito">Caballito</a></span><b>{{precio:envio.caballito}}</b></li>
  <li><span>Monserrat</span><b>{{precio:envio.monserrat}}</b></li>
  <li><span>San Nicolás</span><b>{{precio:envio.san_nicolas}}</b></li>
  <li><span>San Cristóbal</span><b>{{precio:envio.san_cristobal}}</b></li>
@@ -84,6 +84,56 @@
  <li><span>Parque Chacabuco</span><b>{{precio:envio.parque_chacabuco}}</b></li>
  </ul>
  </div>
+ </div></section>
+ <hr class="rule" />
+ <section class="page-section" id="por-barrio"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Por barrio</span><h2>Impresiones a domicilio en tu barrio.</h2>
+ <p>El costo del envío y un ejemplo de total para cada barrio. Los precios son finales.</p>
+ <p class="barrio-chips"><a class="tag tag-mint" href="#palermo">Palermo</a> <a class="tag tag-mint" href="#belgrano">Belgrano</a> <a class="tag tag-mint" href="#recoleta">Recoleta</a> <a class="tag tag-mint" href="#caballito">Caballito</a> <a class="tag tag-mint" href="#villa-urquiza">Villa Urquiza</a> <a class="tag tag-mint" href="#villa-crespo">Villa Crespo</a> <a class="tag tag-mint" href="#almagro">Almagro</a> <a class="tag tag-mint" href="#nunez">Núñez</a></p></div>
+ <div class="feat-grid">
+ <article class="card barrio-card" id="palermo"><h3>Impresiones a domicilio en Palermo</h3>
+ <p>Entregamos en todo Palermo: Soho, Hollywood, Las Cañitas, Palermo Chico, Botánico y Villa Freud. Es el barrio más extenso y poblado de la Ciudad (más de 249.000 habitantes en el Censo 2022) y la Línea D del subte lo recorre.</p>
+ <p class="barrio-turno" data-pt-zona="palermo" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.palermo}}</b>. Ejemplo: 30 fotos de 10 x 15 cm, entregadas en Palermo, salen <b>{{precio:fotos.10x15*30+envio.palermo}}</b> en total.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Palermo →</a></p></article>
+ <article class="card barrio-card" id="belgrano"><h3>Impresiones a domicilio en Belgrano</h3>
+ <p>Entregamos en Belgrano R, Belgrano C, Bajo Belgrano, el Barrio Chino y Barrancas de Belgrano. Pertenece a la Comuna 13, la más poblada de la Ciudad (265.199 habitantes en el Censo 2022, junto con Núñez y Colegiales), y la Línea D del subte sigue el trazado de la Av. Cabildo.</p>
+ <p class="barrio-turno" data-pt-zona="belgrano" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.belgrano}}</b>. Ejemplo: 50 carillas en blanco y negro, entregadas en Belgrano, salen <b>{{precio:impresion.byn*50+envio.belgrano}}</b> en total.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Belgrano →</a></p></article>
+ <article class="card barrio-card" id="recoleta"><h3>Impresiones a domicilio en Recoleta</h3>
+ <p>Entregamos en Recoleta y Barrio Norte. No llegamos a la zona de puertos. Es la comuna más chica de la Ciudad (6,2 km²), conocida como la Petit París porteña, y su cementerio funciona desde 1822.</p>
+ <p class="barrio-turno" data-pt-zona="recoleta" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.recoleta}}</b>. Ejemplo: 100 carillas en blanco y negro, anilladas, entregadas en Recoleta, salen <b>{{precio:impresion.byn*100+acabado.anillado+envio.recoleta}}</b> en total.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Recoleta →</a></p></article>
+ <article class="card barrio-card" id="caballito"><h3>Impresiones a domicilio en Caballito</h3>
+ <p>Entregamos en Caballito, alrededor del Parque Rivadavia, el Parque Centenario y la Plaza Primera Junta. Está en el centro geográfico de la Ciudad, y su nombre viene de la pulpería «El Caballito», abierta en 1804 en Rivadavia y Emilio Mitre.</p>
+ <p class="barrio-turno" data-pt-zona="caballito" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.caballito}}</b>. Ejemplo: 20 carillas en color, entregadas en Caballito, salen <b>{{precio:impresion.color*20+envio.caballito}}</b> en total.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Caballito →</a></p></article>
+ <article class="card barrio-card" id="villa-urquiza"><h3>Impresiones a domicilio en Villa Urquiza</h3>
+ <p>Entregamos en Villa Urquiza, en torno a la Plaza Echeverría (Bauness y Rivera) y las avenidas Triunvirato, Monroe y Olazábal. Nació en 1887 como Villa Catalinas, tomó su nombre actual en 1901 y la Línea B del subte llega a sus calles desde 2003.</p>
+ <p class="barrio-turno" data-pt-zona="villa_urquiza" hidden></p>
+ <p class="barrio-turno" data-pt-retiro="villa_urquiza|miller" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.villa_urquiza}}</b>. Ejemplo: 100 carillas en blanco y negro, entregadas en Villa Urquiza, salen <b>{{precio:impresion.byn*100+envio.villa_urquiza}}</b> en total. Si preferís retirar tu pedido en Villa Urquiza (Miller 2552), no pagás envío: te queda en <b>{{precio:impresion.byn*100}}</b>.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Villa Urquiza →</a></p></article>
+ <article class="card barrio-card" id="villa-crespo"><h3>Impresiones a domicilio en Villa Crespo</h3>
+ <p>Entregamos en Villa Crespo, sobre la Av. Corrientes, la Av. Warnes y la Av. Scalabrini Ortiz. El barrio empezó a lotearse hacia 1880 y se cree que lleva el nombre del intendente Antonio Crespo; el cruce de Corrientes y Scalabrini Ortiz sigue siendo su principal polo comercial.</p>
+ <p class="barrio-turno" data-pt-zona="villa_crespo" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.villa_crespo}}</b>. Ejemplo: 10 fotos de 15 x 20 cm, entregadas en Villa Crespo, salen <b>{{precio:fotos.15x20*10+envio.villa_crespo}}</b> en total.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Villa Crespo →</a></p></article>
+ <article class="card barrio-card" id="almagro"><h3>Impresiones a domicilio en Almagro</h3>
+ <p>Entregamos en Almagro, a lo largo de la Av. Rivadavia (Subte A) y la Av. Corrientes (Subte B). Acá funciona el Hospital Italiano, y en 1913 se inauguró sobre la Av. Rivadavia la primera línea de subte de América Latina.</p>
+ <p class="barrio-turno" data-pt-zona="almagro" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.almagro}}</b>. Ejemplo: 80 carillas en blanco y negro, anilladas, entregadas en Almagro, salen <b>{{precio:impresion.byn*80+acabado.anillado+envio.almagro}}</b> en total.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Almagro →</a></p></article>
+ <article class="card barrio-card" id="nunez"><h3>Impresiones a domicilio en Núñez</h3>
+ <p>Entregamos en Núñez, incluida la zona de Ciudad Universitaria, donde funcionan las facultades de Arquitectura, Diseño y Urbanismo y de Ciencias Exactas y Naturales de la UBA. Tiene su propia estación del tren Belgrano Norte desde 2015.</p>
+ <p class="barrio-turno" data-pt-zona="nunez" hidden></p>
+ <p>El envío cuesta <b>{{precio:envio.nunez}}</b>. Ejemplo: 150 carillas en blanco y negro, anilladas (un apunte), entregadas en Núñez, salen <b>{{precio:impresion.byn*150+acabado.anillado+envio.nunez}}</b> en total.</p>
+ <p><a href="/cotizador-impresiones">Cotizar mi pedido a Núñez →</a></p></article>
+ </div>
+ <p class="t-note">Datos de población: Censo 2022 (INDEC). Información de los barrios: Gobierno de la Ciudad de Buenos Aires. Los turnos se actualizan solos: son los próximos disponibles ahora mismo.</p>
  </div></section>
  <hr class="rule" />
  <section class="page-section"><div class="wrap">
@@ -109,5 +159,6 @@
 
  <!--@include footer-->
  <script src="/index.js" defer></script>
+ <script src="/proximo-turno.js" defer></script>
 </body>
 </html>
