@@ -6,7 +6,7 @@
 //  2. Marca la página actual en el menú (aria-current="page").
 //  3. Les pone huella a los .css/.js de la raíz (styles.a1b2c3d4.css) y actualiza todas las referencias,
 //     incluidas las que están dentro de index.js (así el simulador diferido tampoco queda en caché vieja).
-//  4. Copia el resto de los archivos tal cual y genera _headers (caché larga + cabeceras de seguridad).
+//  4. llms.txt se procesa como plantilla (mismos tokens que las páginas). Copia el resto de los archivos tal cual y genera _headers (caché larga + cabeceras de seguridad).
 //  5. Avisa de enlaces internos que no existen.
 //  6. PRECIOS: lee precios.json (única fuente) y lo inyecta de forma estática:
 //       {{precio:fotos.10x15}}            →  $800        (formateado)
@@ -17,6 +17,7 @@
 //       {{barrios:todos}} / {{barrios:items}}  →  los barrios de precios.json ("A, B y C" / <li>…</li>)
 //       {{barrios:envio.belgrano}}        →  barrios con el mismo precio que esa clave ("A · B · C")
 //       {{barrios:y:envio.belgrano}}      →  igual, como "A, B y C" (para textos que lee un lector de pantalla)
+//       {{envio:lista}}                   →  viñetas Markdown por escalón: "- $3.500: A, B y C" (para llms.txt)
 //       {{envio:grupos}} / {{envio:precios}} →  filas <li> por escalón de envío / "$3.500, $5.000 o $7.000"
 //       {{dato:actualizado}}              →  texto de "_actualizado" en precios.json (fecha visible de los precios)
 //       const PRECIOS = /*@PRECIOS*/null; →  el objeto completo, para los cotizadores JS
@@ -97,7 +98,8 @@ function tokenEnvio(arg, donde) {
   const grupos = [...new Set(barriosEnvio.map(x => x.precio))].sort((a, b) => a - b);
   if (arg === 'precios') return listaY(grupos.map(p => '$' + miles(p))).replace(/ y (\$[\d.]+)$/, ' o $1');
   if (arg === 'grupos') return grupos.map(p => `<li><span>${barriosEnvio.filter(x => x.precio === p).map(x => x.nombre).join(' · ')}</span><b>$${miles(p)}</b></li>`).join('\n');
-  throw new Error(`${donde}: {{envio:${arg}}} no existe (usá "precios" o "grupos")`);
+  if (arg === 'lista') return grupos.map(p => `- $${miles(p)}: ${listaY(barriosEnvio.filter(x => x.precio === p).map(x => x.nombre))}`).join('\n');
+  throw new Error(`${donde}: {{envio:${arg}}} no existe (usá "precios", "grupos" o "lista")`);
 }
 const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 function calcular(expr, donde) {
@@ -174,6 +176,7 @@ if (pending.length) throw new Error('Dependencia circular entre: ' + pending.joi
 // ---------- escribir
 const pages = [];
 const written = new Set();
+let llmsTxt = null;
 for (const p of files) {
   const r = rel(p);
   const dest = join(OUT, ...(r in hashed ? [hashed[r]] : [r]));
@@ -196,6 +199,12 @@ for (const p of files) {
     html = rewrite(html, hashed);
     pages.push({ r, path, html, usaPrecios });
     await writeFile(dest, html);
+  } else if (r === 'llms.txt') {
+    // plantilla para buscadores generativos: mismos tokens que las páginas ({{precio:...}}, {{barrios:...}}, {{dato:...}})
+    let t = await readFile(p, 'utf8');
+    for (const m of t.matchAll(/\$\s?\d[\d.]*/g)) warnings.push(`${r}: precio escrito a mano → ${m[0]} (usá {{precio:clave}})`);
+    llmsTxt = inyectarPrecios(t, r);
+    await writeFile(dest, llmsTxt);
   } else await copyFile(p, dest);
 }
 
@@ -215,6 +224,9 @@ const headers = `/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
   Cache-Control: public, max-age=2592000
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
 `;
 await writeFile(join(OUT, '_headers'), (extraHeaders ? (await readFile(extraHeaders, 'utf8')).trimEnd() + '\n\n' : '') + headers);
 
@@ -227,6 +239,15 @@ for (const { r, html } of pages) {
     if (u === '/' || known.has(u) || known.has(u + '.html')) continue;
     warnings.push(`${r}: enlace interno sin destino → ${u}`);
   }
+}
+
+if (llmsTxt) {
+  for (const m of llmsTxt.matchAll(/\]\((https:\/\/99copias\.com\.ar)(\/[^)\s#?]*)?/g)) {
+    const u = m[2] || '/';
+    if (u === '/' || known.has(u) || known.has(u + '.html')) continue;
+    warnings.push(`llms.txt: enlace sin destino → ${u}`);
+  }
+  if (llmsTxt.length > 12000) warnings.push(`llms.txt: pesa ${llmsTxt.length} caracteres (conviene mantenerlo breve, por debajo de ~12.000)`);
 }
 
 // precios: avisos de mantenimiento
