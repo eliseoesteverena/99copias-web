@@ -569,3 +569,21 @@ main:focus { outline: none }
   .pt-result { flex-direction: column; align-items: stretch }
   .pt-cta { width: 100%; justify-content: center }
 }
+/* ----- Home: sección #cuadernillos (amarillo suave; se distingue del #como amarillo del simulador) ----- */
+#cuadernillos { position: relative; overflow: hidden; isolation: isolate; background-color: var(--lemon) }
+#cuadernillos::before, #cuadernillos::after { content: ''; position: absolute; z-index: -1; pointer-events: none }
+#cuadernillos::before { inset: -15%; background:
+      radial-gradient(40% 50% at 10% 15%, rgba(255,255,255,.6), transparent 70%),
+      radial-gradient(35% 45% at 90% 25%, rgba(245,217,73,.5), transparent 70%),
+      radial-gradient(45% 50% at 75% 95%, rgba(255,200,130,.28), transparent 70%),
+      radial-gradient(35% 40% at 15% 92%, rgba(255,255,255,.5), transparent 70%) }
+#cuadernillos::after { inset: 0; opacity: .08; background-size: 160px 160px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") }
+#cuadernillos .eyebrow, #cuadernillos .sec-head > p { color: var(--ink) }
+
+/* ----- Página de cuadernillos: ejemplo + enlaces (cotizador / precios) en la misma fila ----- */
+.tarifa.tarifa-ex-links { grid-template-columns: 400px 1fr; align-items: center }
+.tarifa-ex-links .t-ex { position: static }
+.tarifa-links { display: grid; gap: 24px; min-width: 0 }
+.tarifa-links .feat { text-decoration: none; color: inherit }
+@media (max-width: 900px) { .tarifa.tarifa-ex-links { grid-template-columns: 1fr; align-items: start } }
