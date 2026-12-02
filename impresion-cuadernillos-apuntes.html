@@ -53,28 +53,11 @@
  </div></section>
  <hr class="rule" />
 
- <section class="page-section"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">Cuándo te sirve</span><h2>Para el colegio, la facultad o tu curso</h2></div>
-  <div class="feat-grid">
-   <div class="card"><h3>El cuadernillo del colegio</h3><p style="margin-top:8px;color:var(--ink-soft)">Subís el PDF, lo pedís anillado y llega a tu casa, sin hacer cola en una fotocopiadora justo antes de empezar las clases.</p></div>
-   <div class="card"><h3>El apunte para el parcial</h3><p style="margin-top:8px;color:var(--ink-soft)">La cátedra subió 200 páginas al campus. Imprimilo doble faz para que no pese una tonelada y anillado para poder abrirlo y subrayar tranquilo.</p></div>
-   <div class="card"><h3>Las copias para tu curso</h3><p style="margin-top:8px;color:var(--ink-soft)">Si sos docente, hacés un solo pedido con la cantidad que necesitás. Por ejemplo, 20 cuadernillos de 60 carillas, impresos y anillados, salen {{precio:impresion.byn*60*20+acabado.anillado*20}} más el envío. Para tiradas más grandes, pedinos un <a href="#presupuestos-especiales">presupuesto especial</a>.</p></div>
-  </div></div></section>
- <hr class="rule" />
 
  <section class="page-section" id="precios-cuadernillos"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Precios</span><h2>Cuánto sale imprimir un cuadernillo</h2>
-  <p>Pagás por carilla (<em>ej: una hoja de los dos lados son 2 carillas</em>). Precios actualizados: {{dato:actualizado}}.</p></div>
-  <div class="tarifa">
-   <div class="t-block">
-    <table class="t-table"><caption class="sr-only">Precio de impresión y acabado de cuadernillos</caption>
-    <thead><tr><th scope="col">Concepto</th><th scope="col">Precio</th></tr></thead>
-    <tbody>
-     <tr><th scope="row">Carilla en blanco y negro</th><td>{{precio:impresion.byn}}</td></tr>
-     <tr><th scope="row">Carilla en color</th><td>{{precio:impresion.color}}</td></tr>
-     <tr><th scope="row">Anillado</th><td>{{precio:acabado.anillado}}</td></tr>
-    </tbody></table>
-   </div>
+  <p>Pagás por carilla (<em>ej: una hoja de los dos lados son 2 carillas</em>): {{precio:impresion.byn}} en blanco y negro y {{precio:impresion.color}} a color. El anillado cuesta {{precio:acabado.anillado}}. Precios actualizados: {{dato:actualizado}}.</p></div>
+  <div class="tarifa" style="display:block;max-width:560px;margin:0 auto">
    <aside class="t-ex" aria-label="Ejemplo de pedido">
     <span class="eyebrow">Un ejemplo</span>
     <h3>Un cuadernillo anillado</h3>
@@ -88,7 +71,10 @@
     <a href="https://app.99copias.com.ar" class="btn btn-mustard">Imprimir mi cuadernillo →</a>
    </aside>
   </div>
-  <p class="t-note">¿Querés calcular tu pedido? Usá el <a href="/cotizador-impresiones">cotizador de impresiones</a> o mirá todos los <a href="/precios">precios</a>. ¿Una tirada grande? Mirá los <a href="#presupuestos-especiales">presupuestos especiales</a>.</p>
+  <div class="feat-grid" style="margin-top:40px">
+   <a class="feat" href="/cotizador-impresiones" style="text-decoration:none;color:inherit"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div><div><h3>Calculá tu pedido →</h3><p>Cargá las páginas y las copias en el cotizador y mirá cuánto sale.</p></div></a>
+   <a class="feat" href="/precios" style="text-decoration:none;color:inherit"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg></div><div><h3>Todos los precios →</h3><p>Impresión, fotos y envío por barrio, en un solo lugar.</p></div></a>
+  </div>
  </div></section>
  <hr class="rule" />
 
@@ -105,6 +91,15 @@
   <p>Entregamos en {{barrios:cantidad}} barrios de CABA, con envío de {{precio:envio.min}} a {{precio:envio.max}} según tu zona. Tarda entre 24 y 48 hs, así que si lo necesitás para una fecha, pedilo con unos días de margen. ¿Preferís buscarlo? El retiro en Villa Urquiza no tiene costo.</p></div>
   <a href="/zonas-de-entrega" class="btn">Ver zonas y precios de envío →</a>
  </div></section>
+ <hr class="rule" />
+ <section class="page-section"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Cuándo te sirve</span><h2>Para el colegio, la facultad o tu curso</h2></div>
+  <div class="feat-grid">
+   <div class="card"><h3>El cuadernillo del colegio</h3><p style="margin-top:8px;color:var(--ink-soft)">Subís el PDF, lo pedís anillado y llega a tu casa, sin hacer cola en una fotocopiadora justo antes de empezar las clases.</p></div>
+   <div class="card"><h3>El apunte para el parcial</h3><p style="margin-top:8px;color:var(--ink-soft)">La cátedra subió 200 páginas al campus. Imprimilo doble faz para que no pese una tonelada y anillado para poder abrirlo y subrayar tranquilo.</p></div>
+   <div class="card"><h3>Las copias para tu curso</h3><p style="margin-top:8px;color:var(--ink-soft)">Si sos docente, hacés un solo pedido con la cantidad que necesitás. Por ejemplo, 20 cuadernillos de 60 carillas, impresos y anillados, salen {{precio:impresion.byn*60*20+acabado.anillado*20}} más el envío. Para tiradas más grandes, pedinos un <a href="#presupuestos-especiales">presupuesto especial</a>.</p></div>
+  </div></div></section>
+ <hr class="rule" />
 
  <!-- FAQ -->
  <section id="faq">
