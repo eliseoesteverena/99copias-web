@@ -8,13 +8,15 @@
 - No es: fotocopiado de originales en papel. No se fotocopian hojas físicas.
 - No es un local a la calle: no hay atención al público.
 - Para otras zonas, otros tamaños de papel o trabajos de imprenta (tarjetas, folletos, talonarios) se consulta por WhatsApp.
+- Cuadernillos, módulos y apuntes: se imprimen desde el PDF, con doble faz y anillado. Para grandes tiradas (colegios, grupos de padres, institutos) o trabajos poco habituales se arman presupuestos especiales por WhatsApp.
 
 ## Datos clave
 
 - Idioma del sitio: español (es-AR). Moneda: pesos argentinos (ARS).
-- Precios actualizados: {{dato:actualizado}}. Son precios finales: sin descuentos por cantidad ni costos ocultos. El total es impresión + acabado + envío, y se ve completo en la app antes de pagar.
+- Precios actualizados: {{dato:actualizado}}. Son precios finales y sin costos ocultos; los precios publicados no varían con la cantidad. Para grandes tiradas o trabajos poco habituales hay presupuestos especiales por WhatsApp: a mayor volumen, mejor precio. El total es impresión + acabado + envío, y se ve completo en la app antes de pagar.
 - Solo se aceptan archivos PDF e imágenes (JPG, PNG). Se imprime exclusivamente en A4; otros tamaños se consultan.
-- Sin mínimo de copias. Entrega en 24 horas en promedio; el cliente elige entre los turnos de entrega disponibles.
+- Sin mínimo de copias. Entrega en 24 horas en promedio en impresiones comunes; el cliente elige entre los turnos de entrega disponibles.
+- Los cuadernillos y las tiradas con muchas copias llevan más tiempo: normalmente 24 a 48 hs y, en temporada alta, entre 24 y 72 hs.
 - Carilla: cada cara impresa. Una hoja impresa de los dos lados cuenta como 2 carillas (una carilla equivale a una fotocopia de una cara).
 - Papel por defecto: Obra A4 Husares 75 gr blanco. Otras opciones (papel fotográfico, Obra 120-150 gr, ilustración, opalina) se consultan.
 - Si una impresión no cumple los estándares de calidad, se reimprime sin cargo.
@@ -26,9 +28,9 @@
 
 - Blanco y negro: {{precio:impresion.byn}}
 - Color: {{precio:impresion.color}}
-- Acabado, por archivo: suelto, abrochado y clip gratis; anillado {{precio:acabado.anillado}}
+- Acabado: suelto, abrochado y clip gratis. Anillado (tapas PP y espiral plástico): {{precio:acabado.anillado}} por cada copia, desde 20 hojas.
 
-Ejemplos (sin envío): 100 carillas en blanco y negro, {{precio:impresion.byn*100}}. 100 carillas en color, {{precio:impresion.color*100}}. Un apunte de 150 carillas en blanco y negro, anillado, {{precio:impresion.byn*150+acabado.anillado}}.
+Ejemplos (sin envío): 100 carillas en blanco y negro, {{precio:impresion.byn*100}}. 100 carillas en color, {{precio:impresion.color*100}}. Un apunte de 150 carillas en blanco y negro, anillado, {{precio:impresion.byn*150+acabado.anillado}}. Un cuadernillo de 60 carillas en blanco y negro, anillado, {{precio:impresion.byn*60+acabado.anillado}}; 20 cuadernillos iguales, impresos y anillados, {{precio:impresion.byn*60*20+acabado.anillado*20}}.
 
 ## Precios de fotos (por unidad)
 
@@ -47,6 +49,7 @@ Costo del envío a domicilio según el barrio:
 
 - En Retiro y Recoleta no se llega a la zona de puertos.
 - Otras zonas: consultar por WhatsApp.
+- También se puede retirar el pedido sin costo en Villa Urquiza (no es un local de atención al público).
 
 Ejemplo con envío: 50 carillas en blanco y negro entregadas en Belgrano, {{precio:impresion.byn*50+envio.belgrano}}; en Palermo, {{precio:impresion.byn*50+envio.palermo}}.
 
@@ -56,9 +59,11 @@ Barrios con entrega ({{barrios:cantidad}}): {{barrios:todos}}.
 
 - ¿Cuánto cuesta una fotocopia? No se fotocopian originales en papel; se imprimen archivos digitales. Cada carilla cuesta {{precio:impresion.byn}} en blanco y negro y {{precio:impresion.color}} en color, sin importar la cantidad.
 - ¿Se puede imprimir online sin tener impresora? Sí: se sube el PDF o las fotos a la app, se elige el día y el horario de entrega y se paga online.
-- ¿Hay descuentos por cantidad? No. El precio por carilla y por foto es el mismo y es el precio final.
+- ¿Hay descuentos por cantidad? Los precios publicados son los mismos pidas las que pidas. Para grandes tiradas (un colegio, un grupo de padres, un instituto) o trabajos poco habituales se arman presupuestos especiales por WhatsApp, y a mayor volumen, mejor precio.
+- ¿Se pueden imprimir cuadernillos y apuntes anillados? Sí: se sube el PDF y se elige doble faz, blanco y negro o color, la cantidad de copias y el anillado (tapas PP y espiral plástico, desde 20 hojas). Un cuadernillo de 60 carillas en blanco y negro, anillado, sale {{precio:impresion.byn*60+acabado.anillado}} sin envío.
+- ¿Hacen fotocopias de cuadernillos? Se imprimen desde el archivo digital (PDF); no se fotocopian originales en papel.
 - ¿Entregan en mi barrio? Si está en la lista de barrios de arriba, sí. Si no, se consulta por WhatsApp.
-- ¿Cuánto tarda? 24 horas en promedio, en el turno que elige el cliente.
+- ¿Cuánto tarda? 24 horas en promedio en impresiones comunes, en el turno que elige el cliente. Los cuadernillos y las tiradas grandes tardan normalmente 24 a 48 hs y, en temporada alta, entre 24 y 72 hs.
 
 ## Páginas principales
 
@@ -66,6 +71,7 @@ Barrios con entrega ({{barrios:cantidad}}): {{barrios:todos}}.
 - [Precios](https://99copias.com.ar/precios): Todos los precios de fotocopias e impresiones: carilla, fotos, acabado y envío, con ejemplos y preguntas frecuentes
 - [Cotizador de impresiones](https://99copias.com.ar/cotizador-impresiones): Calculadora del costo de un pedido de impresión
 - [Impresión de fotos](https://99copias.com.ar/impresion-fotos): Fotos en distintos tamaños desde {{precio:fotos.min}}, con encuadre, edición y filtro blanco y negro
+- [Cuadernillos y apuntes](https://99copias.com.ar/impresion-cuadernillos-apuntes): Impresión de cuadernillos, módulos y apuntes con doble faz y anillado (tapas PP y espiral plástico), entrega a domicilio en CABA y presupuestos especiales para grandes tiradas
 - [Zonas de entrega](https://99copias.com.ar/zonas-de-entrega): Barrios con entrega a domicilio, precio del envío por barrio, datos de cada zona y próximo turno disponible
 - [Sobre nosotros](https://99copias.com.ar/sobre-nosotros): Información sobre 99copias
 - [Contacto](https://99copias.com.ar/contacto): Formas de contacto
