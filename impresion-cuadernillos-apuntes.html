@@ -30,12 +30,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://99copias.com.ar/"}, {"@type": "ListItem", "position": 2, "name": "Cuadernillos y apuntes", "item": "https://99copias.com.ar/impresion-cuadernillos-apuntes"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Impresión de cuadernillos y apuntes con entrega a domicilio", "serviceType": "Impresión de cuadernillos, módulos y apuntes", "description": "Impresión de cuadernillos, módulos y apuntes en PDF, en tamaño A4, en blanco y negro o color, con doble faz y anillado. Entrega a domicilio en Ciudad Autónoma de Buenos Aires.", "provider": {"@id": "https://99copias.com.ar/#organization"}, "areaServed": {"@type": "City", "name": "Ciudad Autónoma de Buenos Aires"}, "url": "https://99copias.com.ar/impresion-cuadernillos-apuntes", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Precios de impresión de cuadernillos y apuntes", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Impresión en blanco y negro"}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": {{num:impresion.byn}}, "priceCurrency": "ARS", "unitText": "carilla"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Impresión en color"}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": {{num:impresion.color}}, "priceCurrency": "ARS", "unitText": "carilla"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Anillado"}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": {{num:acabado.anillado}}, "priceCurrency": "ARS"}}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-{"@type": "Question", "name": "¿Cómo imprimo un cuadernillo o apunte?", "acceptedAnswer": {"@type": "Answer", "text": "Subís el PDF desde tu celular o computadora (si está en Word o PowerPoint, convertilo a PDF antes). Elegís blanco y negro o color, una o dos caras, la cantidad de copias y el acabado. Elegís el día y el horario de entrega, o el retiro en Villa Urquiza. Y pagás online."}},
+{"@type": "Question", "name": "¿Cómo imprimo un cuadernillo, módulo o apunte?", "acceptedAnswer": {"@type": "Answer", "text": "Subís el PDF desde tu celular o computadora (si está en Word o PowerPoint, convertilo a PDF antes). Elegís blanco y negro o color, una o dos caras, la cantidad de copias y el acabado. Elegís el día y el horario de entrega, o el retiro en Villa Urquiza. Y pagás online."}},
+{"@type": "Question", "name": "¿Hacen fotocopias de cuadernillos?", "acceptedAnswer": {"@type": "Answer", "text": "Imprimimos desde el archivo digital: no fotocopiamos originales en papel. Si tu cuadernillo o módulo ya está en PDF, lo imprimimos con doble faz y anillado si querés. Si lo tenés solo en papel, escanealo y subilo como PDF."}},
 {"@type": "Question", "name": "¿Cuánto cuesta imprimir un cuadernillo?", "acceptedAnswer": {"@type": "Answer", "text": "Blanco y negro: {{precio:impresion.byn}} por carilla (ej: 60 carillas = {{precio:impresion.byn*60}}). Color: {{precio:impresion.color}} por carilla (ej: 60 carillas = {{precio:impresion.color*60}}). Anillado: {{precio:acabado.anillado}}. Un cuadernillo de 60 carillas en blanco y negro, anillado, sale {{precio:impresion.byn*60+acabado.anillado}}, más el envío según tu zona."}},
 {"@type": "Question", "name": "¿Puedo imprimir de los dos lados?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Elegís una o dos caras al configurar el archivo. Se cobra por carilla: una hoja impresa de los dos lados son 2 carillas."}},
 {"@type": "Question", "name": "¿Puedo pedir varias copias del mismo cuadernillo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, sin mínimo. Subís el archivo una vez, indicás cuántas copias necesitás y todas salen con el acabado que elegiste. Si son muchas copias, pedinos un presupuesto especial: a mayor volumen, mejor precio."}},
-{"@type": "Question", "name": "¿Qué acabados hay?", "acceptedAnswer": {"@type": "Answer", "text": "Anillado con espiral plástico ({{precio:acabado.anillado}}) y tapas PP. Para el valor de las tapas PP, consultanos por WhatsApp."}},
-{"@type": "Question", "name": "¿Cuánto tarda y dónde entregan?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del volumen: estimamos entre 24 y 72 hs. Elegís el día y el horario de entrega. Entregamos en CABA, con envío de {{precio:envio.min}} a {{precio:envio.max}} según tu zona. También podés retirarlo sin costo en Villa Urquiza."}},
+{"@type": "Question", "name": "¿Cómo es el anillado?", "acceptedAnswer": {"@type": "Answer", "text": "Anillado (tapas PP y espiral plástico): {{precio:acabado.anillado}}. Se habilita desde las 20 hojas."}},
+{"@type": "Question", "name": "¿Qué papel usan y qué pasa si algo sale mal?", "acceptedAnswer": {"@type": "Answer", "text": "Por defecto imprimimos en papel Obra A4, marca Husares de 75 gr blanco. Otros papeles (Obra 120-150 gr, ilustración, opalina) se consultan al subir el pedido. Cada pedido pasa por un control de calidad manual: revisamos que no falten páginas ni haya manchas o errores respecto a lo que pediste. Si algo no está perfecto, lo reimprimimos sin cargo."}},
+{"@type": "Question", "name": "¿Cuánto tarda y dónde entregan?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del volumen: normalmente entre 24 y 48 hs y, en temporada alta, entre 24 y 72 hs. Elegís el día y el horario de entrega. Entregamos en CABA, con envío de {{precio:envio.min}} a {{precio:envio.max}} según tu zona. También podés retirarlo sin costo en Villa Urquiza."}},
 {"@type": "Question", "name": "¿Hacen presupuesto para colegios o grandes tiradas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Para grandes tiradas (un colegio, un grupo de padres, un instituto) o trabajos con características poco habituales armamos presupuestos especiales, y a mayor volumen, mejor precio. Escribinos por WhatsApp con el archivo, la cantidad de copias y el acabado que necesitás."}},
 {"@type": "Question", "name": "¿En qué tamaños pueden imprimir?", "acceptedAnswer": {"@type": "Answer", "text": "Imprimimos exclusivamente en A4. Si necesitás otro tamaño, como A5 o formato libro, consultanos y evaluamos si es posible."}}
 ]}</script>
@@ -47,8 +49,8 @@
  <section class="page-hero"><div class="wrap">
   <p class="crumbs"><a href="/">Inicio</a> / Cuadernillos y apuntes</p>
   <h1>Imprimí tu cuadernillo o apunte y recibilo <span class="squiggle">anillado<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 C 40 2, 80 12, 120 6 S 190 3, 198 7" stroke="#f5d949" stroke-width="4" fill="none" stroke-linecap="round" /></svg></span> en tu casa</h1>
-  <p class="lead">¿Te mandaron el cuadernillo del colegio por mail? ¿La cátedra subió el apunte al campus? Subí el PDF, elegí cómo lo querés y te lo llevamos impreso a tu casa en CABA. Desde {{precio:impresion.byn}} la carilla, sin mínimo.</p>
-  <p class="hero-note">Trabajamos solo con archivos digitales (PDF, JPG y PNG): no hacemos fotocopias de originales en papel.</p>
+  <p class="lead">¿Te mandaron el cuadernillo del colegio por mail? ¿La cátedra subió el apunte al campus? En 99copias subís el PDF, elegís cómo lo querés y te lo llevamos impreso a tu casa en CABA. Desde {{precio:impresion.byn}} la carilla, sin mínimo de copias.</p>
+  <p class="hero-note">99copias es un servicio de impresión online con entrega a domicilio en CABA. Trabajamos solo con archivos digitales (PDF, JPG y PNG): no hacemos fotocopias de originales en papel.</p>
   <div class="hero-cta"><a href="https://app.99copias.com.ar" class="btn btn-primary">Imprimir mi cuadernillo →</a><a href="#precios-cuadernillos" class="btn">Ver precios</a></div>
  </div></section>
  <hr class="rule" />
@@ -56,7 +58,7 @@
 
  <section class="page-section" id="precios-cuadernillos"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Precios</span><h2>Cuánto sale imprimir un cuadernillo</h2>
-  <p>Pagás por carilla (<em>ej: una hoja de los dos lados son 2 carillas</em>): {{precio:impresion.byn}} en blanco y negro y {{precio:impresion.color}} a color. El anillado cuesta {{precio:acabado.anillado}}. Precios actualizados: {{dato:actualizado}}.</p></div>
+  <p>Pagás por carilla (<em>ej: una hoja de los dos lados son 2 carillas</em>): {{precio:impresion.byn}} en blanco y negro y {{precio:impresion.color}} a color. El anillado cuesta {{precio:acabado.anillado}} y se habilita desde las 20 hojas. Precios actualizados: {{dato:actualizado}}.</p></div>
   <div class="tarifa" style="display:block;max-width:560px;margin:0 auto">
    <aside class="t-ex" aria-label="Ejemplo de pedido">
     <span class="eyebrow">Un ejemplo</span>
@@ -87,16 +89,16 @@
  <hr class="rule" />
 
  <section class="page-section"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">Entrega</span><h2>Te lo llevamos el día y a la hora que elijas</h2>
-  <p>Entregamos en {{barrios:cantidad}} barrios de CABA, con envío de {{precio:envio.min}} a {{precio:envio.max}} según tu zona. Tarda entre 24 y 48 hs, así que si lo necesitás para una fecha, pedilo con unos días de margen. ¿Preferís buscarlo? El retiro en Villa Urquiza no tiene costo.</p></div>
+  <div class="sec-head"><span class="eyebrow">Entrega</span><h2>Entrega a domicilio en CABA y retiro en Villa Urquiza</h2>
+  <p>Entregamos en {{barrios:cantidad}} barrios de CABA, con envío de {{precio:envio.min}} a {{precio:envio.max}} según tu zona. Los cuadernillos y las tiradas con muchas copias llevan más tiempo que una impresión común: normalmente entregamos en 24 a 48 hs y, en temporada alta, entre 24 y 72 hs. Si lo necesitás para una fecha, pedilo con unos días de margen. ¿Preferís buscarlo? El retiro en Villa Urquiza no tiene costo.</p></div>
   <a href="/zonas-de-entrega" class="btn">Ver zonas y precios de envío →</a>
  </div></section>
  <hr class="rule" />
  <section class="page-section"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">Cuándo te sirve</span><h2>Para el colegio, la facultad o tu curso</h2></div>
+  <div class="sec-head"><span class="eyebrow">Cuándo te sirve</span><h2>Impresión de cuadernillos para el colegio, la facultad y tu curso</h2></div>
   <div class="feat-grid">
    <div class="card"><h3>El cuadernillo del colegio</h3><p style="margin-top:8px;color:var(--ink-soft)">Subís el PDF, lo pedís anillado y llega a tu casa, sin hacer cola en una fotocopiadora justo antes de empezar las clases.</p></div>
-   <div class="card"><h3>El apunte para el parcial</h3><p style="margin-top:8px;color:var(--ink-soft)">La cátedra subió 200 páginas al campus. Imprimilo doble faz para que no pese una tonelada y anillado para poder abrirlo y subrayar tranquilo.</p></div>
+   <div class="card"><h3>El apunte o módulo para el parcial</h3><p style="margin-top:8px;color:var(--ink-soft)">La cátedra subió 200 páginas al campus. Imprimilo doble faz para que no pese una tonelada y anillado para poder abrirlo y subrayar tranquilo.</p></div>
    <div class="card"><h3>Las copias para tu curso</h3><p style="margin-top:8px;color:var(--ink-soft)">Si sos docente, hacés un solo pedido con la cantidad que necesitás. Por ejemplo, 20 cuadernillos de 60 carillas, impresos y anillados, salen {{precio:impresion.byn*60*20+acabado.anillado*20}} más el envío. Para tiradas más grandes, pedinos un <a href="#presupuestos-especiales">presupuesto especial</a>.</p></div>
   </div></div></section>
  <hr class="rule" />
@@ -111,7 +113,7 @@
    <div class="faq reveal in">
 
     <div class="faq-item">
-     <button class="faq-q">1. ¿Cómo imprimo un cuadernillo o apunte? <span class="plus">+</span></button>
+     <button class="faq-q">1. ¿Cómo imprimo un cuadernillo, módulo o apunte? <span class="plus">+</span></button>
      <div class="faq-a">
       <p>Es un pedido como cualquier otro:</p>
       <ol>
@@ -125,7 +127,15 @@
     </div>
 
     <div class="faq-item">
-     <button class="faq-q">2. ¿Cuánto cuesta imprimir un cuadernillo? <span class="plus">+</span></button>
+     <button class="faq-q">2. ¿Hacen fotocopias de cuadernillos? <span class="plus">+</span></button>
+     <div class="faq-a">
+      <p>Imprimimos desde el archivo digital: no fotocopiamos originales en papel.</p>
+      <p>Si tu cuadernillo o módulo ya está en PDF, lo imprimimos con doble faz y anillado si querés. Si lo tenés solo en papel, escanealo y subilo como PDF.</p>
+     </div>
+    </div>
+
+    <div class="faq-item">
+     <button class="faq-q">3. ¿Cuánto cuesta imprimir un cuadernillo? <span class="plus">+</span></button>
      <div class="faq-a">
       <p>Pagás por carilla y ves el total antes de pagar:</p>
       <ul>
@@ -138,7 +148,7 @@
     </div>
 
     <div class="faq-item">
-     <button class="faq-q">3. ¿Puedo imprimir de los dos lados? <span class="plus">+</span></button>
+     <button class="faq-q">4. ¿Puedo imprimir de los dos lados? <span class="plus">+</span></button>
      <div class="faq-a">
       <p>Sí. Elegís una o dos caras al configurar el archivo.</p>
       <p>Se cobra por carilla: una hoja impresa de los dos lados son 2 carillas.</p>
@@ -146,7 +156,7 @@
     </div>
 
     <div class="faq-item">
-     <button class="faq-q">4. ¿Puedo pedir varias copias del mismo cuadernillo? <span class="plus">+</span></button>
+     <button class="faq-q">5. ¿Puedo pedir varias copias del mismo cuadernillo? <span class="plus">+</span></button>
      <div class="faq-a">
       <p>Sí, sin mínimo: podés pedir 1 o 30 en un solo pedido.</p>
       <ul>
@@ -158,27 +168,31 @@
     </div>
 
     <div class="faq-item">
-     <button class="faq-q">5. ¿Qué acabados hay? <span class="plus">+</span></button>
+     <button class="faq-q">6. ¿Cómo es el anillado? <span class="plus">+</span></button>
      <div class="faq-a">
-      <ul>
-       <li>Espiral plástico (anillado): {{precio:acabado.anillado}}.</li>
-       <li>Tapas PP.</li>
-      </ul>
-      <p>Para el valor de las tapas PP, <a href="https://wa.me/5491132273738" target="_blank" rel="noopener">consultanos por WhatsApp</a>.</p>
+      <p>Anillado (tapas PP y espiral plástico): {{precio:acabado.anillado}}. Se habilita desde las 20 hojas.</p>
      </div>
     </div>
 
     <div class="faq-item">
-     <button class="faq-q">6. ¿Cuánto tarda y dónde entregan? <span class="plus">+</span></button>
+     <button class="faq-q">7. ¿Qué papel usan y qué pasa si algo sale mal? <span class="plus">+</span></button>
      <div class="faq-a">
-      <p>Depende del volumen: estimamos entre 24 y 72 hs. Elegís el día y el horario de entrega.</p>
+      <p>Por defecto imprimimos en papel Obra A4, marca Husares de 75 gr blanco. Otros papeles (Obra 120-150 gr, ilustración, opalina) se consultan al subir el pedido.</p>
+      <p>Cada pedido pasa por un control de calidad manual: revisamos que no falten páginas ni haya manchas o errores respecto a lo que pediste. Si algo no está perfecto, lo reimprimimos sin cargo.</p>
+     </div>
+    </div>
+
+    <div class="faq-item">
+     <button class="faq-q">8. ¿Cuánto tarda y dónde entregan? <span class="plus">+</span></button>
+     <div class="faq-a">
+      <p>Depende del volumen: normalmente entre 24 y 48 hs y, en temporada alta, entre 24 y 72 hs. Elegís el día y el horario de entrega.</p>
       <p>Entregamos en CABA, con envío de {{precio:envio.min}} a {{precio:envio.max}} según tu zona (el costo exacto se muestra en el paso 2, antes de pagar). También podés retirarlo sin costo en Villa Urquiza.</p>
       <p><a href="/zonas-de-entrega">Ver zonas de entrega</a>.</p>
      </div>
     </div>
 
     <div class="faq-item">
-     <button class="faq-q">7. ¿Hacen presupuesto para colegios o grandes tiradas? <span class="plus">+</span></button>
+     <button class="faq-q">9. ¿Hacen presupuesto para colegios o grandes tiradas? <span class="plus">+</span></button>
      <div class="faq-a">
       <p>Sí. Para grandes tiradas (un colegio, un grupo de padres, un instituto) o trabajos con características poco habituales armamos presupuestos especiales, y a mayor volumen, mejor precio.</p>
       <p><a href="https://wa.me/5491132273738" target="_blank" rel="noopener">Escribinos por WhatsApp</a> con el archivo, la cantidad de copias y el acabado que necesitás.</p>
@@ -186,7 +200,7 @@
     </div>
 
     <div class="faq-item">
-     <button class="faq-q">8. ¿En qué tamaños pueden imprimir? <span class="plus">+</span></button>
+     <button class="faq-q">10. ¿En qué tamaños pueden imprimir? <span class="plus">+</span></button>
      <div class="faq-a">
       <p>Imprimimos exclusivamente en A4.</p>
       <p>¿Necesitás otro tamaño, como A5 o formato libro? <a href="/contacto">Consultanos</a> y evaluamos si es posible.</p>
