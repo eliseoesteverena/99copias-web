@@ -587,3 +587,34 @@ main:focus { outline: none }
 .tarifa-links { display: grid; gap: 24px; min-width: 0 }
 .tarifa-links .feat { text-decoration: none; color: inherit }
 @media (max-width: 900px) { .tarifa.tarifa-ex-links { grid-template-columns: 1fr; align-items: start } }
+
+/* AVISO MODAL — "Momentáneamente sin impresión fotográfica" (temporal).
+   Para retirarlo: borrar este bloque, el <dialog id="aviso-fotos"> y su <script> en impresion-fotos.html.
+   Nota: el reset global "* { margin: 0 }" anula el centrado nativo del <dialog>, por eso se restituye margin: auto. */
+.aviso { margin: auto; padding: 0; width: min(calc(100% - 32px), 480px); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink) }
+.aviso::backdrop { background: rgba(20, 18, 16, .6) }
+.aviso[open] { animation: avisoIn .22s ease-out both }
+.aviso[open]::backdrop { animation: avisoFade .22s ease-out both }
+@keyframes avisoIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+@keyframes avisoFade { from { opacity: 0 } to { opacity: 1 } }
+.aviso-bar { height: 6px; background: var(--rainbow) }
+.aviso-box { padding: 24px 28px 28px }
+.aviso-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px }
+.aviso-ico { width: 56px; height: 56px; flex: none; display: grid; place-items: center; background: var(--mustard); border: 1.5px solid var(--ink); border-radius: 99px; box-shadow: var(--shadow-sm) }
+.aviso-x { width: 44px; height: 44px; flex: none; display: grid; place-items: center; margin: -4px -8px 0 0; background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); border-radius: var(--radius); cursor: pointer; transition: background .1s ease }
+.aviso-x:hover { background: var(--paper-2) }
+.aviso-x:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+.aviso h2 { font-size: clamp(1.55rem, 6vw, 1.95rem); font-weight: 600; line-height: 1.15; margin-bottom: 12px }
+.aviso p { color: var(--ink-soft) }
+.aviso p + p { margin-top: 10px }
+.aviso-ok { margin-top: 18px; padding: 12px 14px; background: var(--mint); border: 1.5px solid var(--ink); border-radius: var(--radius); font-size: .92rem; font-weight: 500; color: var(--ink) }
+.aviso-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px }
+.aviso .btn { font-family: inherit }
+html.aviso-abierto { overflow: hidden }
+@media (max-width: 480px) {
+  .aviso-box { padding: 20px 20px 24px }
+  .aviso-actions .btn { flex: 1 1 100%; justify-content: center }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aviso[open], .aviso[open]::backdrop { animation: none }
+}

@@ -113,6 +113,41 @@
  </main>
 
  <!--@include footer-->
+<!-- AVISO TEMPORAL: impresión de fotos en pausa. Para retirarlo, borrar este <dialog>, el <script> siguiente y el bloque ".aviso" de styles.css -->
+ <dialog class="aviso" id="aviso-fotos" aria-labelledby="aviso-fotos-titulo" aria-describedby="aviso-fotos-texto">
+  <div class="aviso-bar" aria-hidden="true"></div>
+  <div class="aviso-box">
+   <form method="dialog" class="aviso-top">
+    <span class="aviso-ico" aria-hidden="true">
+     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><path d="M3 3l18 18" stroke-width="2.2"/></svg>
+    </span>
+    <button class="aviso-x" aria-label="Cerrar aviso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   </form>
+   <h2 id="aviso-fotos-titulo">Momentáneamente sin impresión fotográfica</h2>
+   <div id="aviso-fotos-texto">
+    <p>Por el momento no estamos recibiendo pedidos de impresión de fotos. Estamos trabajando para volver a ofrecerla lo antes posible.</p>
+    <p>Podés seguir recorriendo la página para conocer los tamaños y cómo funciona el pedido. Si tenés alguna duda, escribinos y te ayudamos.</p>
+    <p class="aviso-ok">Las impresiones de documentos siguen funcionando con normalidad.</p>
+   </div>
+   <form method="dialog" class="aviso-actions">
+    <button class="btn btn-primary" autofocus>Entendido</button>
+    <a href="/contacto" class="btn">Contactar</a>
+   </form>
+  </div>
+ </dialog>
+ <script>
+  (function () {
+   var d = document.getElementById('aviso-fotos');
+   if (!d) return;
+   var root = document.documentElement;
+   d.addEventListener('close', function () { root.classList.remove('aviso-abierto'); });
+   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+   try {
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    root.classList.add('aviso-abierto');
+   } catch (err) {}
+  })();
+ </script>
  <script src="/index.js" defer></script>
 </body>
 </html>
